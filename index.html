@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HYB — STUDIO · Henrique Taveira (DALLIDO.1988) | Direção Criativa, Estratégia &amp; Acervo</title>
-  <meta name="description" content="HYB — STUDIO sob direção de Henrique Taveira (DALLIDO.1988): estratégia, direção criativa, sistemas transmídia, Revista HYB (Late Night Tales) e acervo matérico.">
-  <meta name="author" content="Henrique Taveira Ferreira (DALLIDO.1988)">
+  <title>HYB — STUDIO · Henrique Taveira | Direção Criativa, Estratégia &amp; Acervo</title>
+  <meta name="description" content="HYB — STUDIO sob direção de Henrique Taveira: estratégia, direção criativa, sistemas transmídia, Revista HYB (Late Night Tales) e acervo matérico.">
+  <meta name="author" content="Henrique Taveira Ferreira">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#07090c">
   <link rel="canonical" href="https://fariatitan.github.io/HYB/">
@@ -14,15 +14,15 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://fariatitan.github.io/HYB/">
-  <meta property="og:site_name" content="HYB — STUDIO · DALLIDO.1988">
-  <meta property="og:title" content="HYB — STUDIO · Henrique Taveira (DALLIDO.1988)">
+  <meta property="og:site_name" content="HYB — STUDIO · @estudio_hyb">
+  <meta property="og:title" content="HYB — STUDIO · Henrique Taveira">
   <meta property="og:description" content="Estratégia, direção criativa, linguagem e acervo autoral. A máquina propõe. O humano autoriza.">
   <meta property="og:image" content="https://fariatitan.github.io/HYB/assets/bureau/001_CAPA_CADERNO_DE_BRANDING_BUREAU_MONUMENTAL.jpg">
   <meta property="og:image:alt" content="Capa Monumental do Caderno de Branding — HYB STUDIO">
 
   <!-- TWITTER CARD -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="HYB — STUDIO · Henrique Taveira (DALLIDO.1988)">
+  <meta name="twitter:title" content="HYB — STUDIO · Henrique Taveira">
   <meta name="twitter:description" content="Estratégia, direção criativa, Revista HYB e acervo matérico sob o Design System Soberano do HYB Studio.">
   <meta name="twitter:image" content="https://fariatitan.github.io/HYB/assets/bureau/001_CAPA_CADERNO_DE_BRANDING_BUREAU_MONUMENTAL.jpg">
 
@@ -34,14 +34,14 @@
       {
         "@type": "WebSite",
         "@id": "https://fariatitan.github.io/HYB/#website",
-        "name": "HYB — STUDIO · Henrique Taveira (DALLIDO.1988)",
+        "name": "HYB — STUDIO · Henrique Taveira",
         "url": "https://fariatitan.github.io/HYB/"
       },
       {
         "@type": "Person",
         "@id": "#henrique-taveira",
         "name": "Henrique Taveira Ferreira",
-        "alternateName": "DALLIDO.1988",
+        "alternateName": "@estudio_hyb",
         "jobTitle": "Diretor Criativo, Artista Visual e Arquiteto de Marca",
         "email": "mailto:henrique992338736@gmail.com"
       },
@@ -275,12 +275,45 @@
 
     /* ---------- 01. HERO (prototipo-editorial.html) ---------- */
     .hero {
+      position: relative;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding-top: 58px;
+      justify-content: space-between;
+      padding-top: 74px;
       padding-bottom: 7vh;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+    .hero__bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 9, 12, 0.72) 0%,
+        rgba(7, 9, 12, 0.46) 42%,
+        rgba(7, 9, 12, 0.74) 84%,
+        #07090c 100%
+      );
+    }
+    .hero__meta,
+    .hero__grid,
+    .hero__foot {
+      position: relative;
+      z-index: 2;
     }
     .hero__meta {
       display: flex;
@@ -288,22 +321,25 @@
       gap: 18px;
       flex-wrap: wrap;
       padding-bottom: clamp(24px, 6vh, 80px);
+      color: rgba(241, 235, 221, 0.85);
     }
     .hero__grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       column-gap: var(--gap);
-      align-items: end;
+      align-items: center;
     }
     .title {
       margin: 0;
       padding-top: 0.08em;
       padding-bottom: 0.16em;
-      font-size: clamp(32px, 7.2vw, 132px);
+      font-size: clamp(36px, 7.6vw, 136px);
       line-height: 0.94;
       font-weight: 300;
       letter-spacing: -0.03em;
       text-transform: uppercase;
+      color: #F1EBDD;
+      text-shadow: 0 4px 28px rgba(7, 9, 12, 0.65);
       overflow: visible;
     }
     .title em {
@@ -325,29 +361,12 @@
       display: block;
     }
     .title__wrap {
-      grid-column: 1 / span 8;
+      grid-column: 1 / -1;
       position: relative;
       z-index: 2;
-      mix-blend-mode: difference;
-    }
-    .hero__fig {
-      grid-column: 8 / -1;
-      margin: 0;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .hero__fig img {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      transition: transform 0.9s cubic-bezier(.2,.7,.2,1);
-    }
-    .hero__fig:hover img {
-      transform: scale(1.02);
     }
     @media (max-width: 760px) {
-      .title__wrap { grid-column: 1 / -1; mix-blend-mode: normal; }
-      .hero__fig { grid-column: 1 / -1; margin-top: 32px; }
+      .title__wrap { grid-column: 1 / -1; }
     }
     .hero__foot {
       display: flex;
@@ -356,10 +375,23 @@
       align-items: flex-end;
       flex-wrap: wrap;
       padding-top: clamp(28px, 7vh, 96px);
+      color: rgba(241, 235, 221, 0.85);
+    }
+    .hero__foot .btn-editorial {
+      background: rgba(7, 9, 12, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .hero__foot .btn-editorial--acc:hover {
+      background: var(--acc);
+      color: #07090c;
     }
 
     /* ---------- 02. MANIFESTO / POSIÇÃO ---------- */
     .manifesto {
+      position: relative;
+      z-index: 2;
+      background: var(--bg);
       padding-top: clamp(90px, 22vh, 260px);
     }
     .manifesto__label {
@@ -1363,9 +1395,12 @@
 
   <!-- 01. HERO (prototipo-editorial.html) -->
   <header class="sec hero" id="topo">
+    <div class="hero__bg" aria-hidden="true">
+      <img src="assets/hero_mixed_media_canvas.jpg" alt="Obra pictórica mista sobre tela — HYB STUDIO">
+    </div>
     <div class="hero__meta micro">
       <span>01 — Posicionamento</span>
-      <span class="mono">HYB — STUDIO · Henrique Taveira (DALLIDO.1988)</span>
+      <span class="mono">HYB — STUDIO · Henrique Taveira</span>
       <span class="mono">São Paulo · 2026</span>
     </div>
     <div class="hero__grid">
@@ -1376,9 +1411,6 @@
           <span class="l3">e <em>linguagem</em></span>
         </h1>
       </div>
-      <figure class="hero__fig fig" data-reveal data-view onclick="openLightboxById('bureau_001')" title="Inspecionar Peça Matriz">
-        <img src="assets/bureau/001_CAPA_CADERNO_DE_BRANDING_BUREAU_MONUMENTAL.jpg" alt="Capa Monumental do Caderno de Branding — HYB STUDIO">
-      </figure>
     </div>
     <div class="hero__foot micro">
       <span>Pensamento estratégico · Direção criativa · Conteúdo · Execução</span>
@@ -1578,7 +1610,7 @@
             
                 <figure class="plate ed-col-solo-left orient-vertical" data-cat="revista_hyb" data-id="revista_hyb_001" data-reveal data-view onclick="openMagazineReader(0)" tabindex="0" role="button" aria-label="Inspecionar PÁGINA 01 / 24 — CAPA OFICIAL (LATE NIGHT TALES)">
                   <div class="plate__media">
-                    <img src="assets/revista_hyb/01_HYB_ED01_PAG_01_CAPA.png" alt="PÁGINA 01 / 24 — CAPA OFICIAL (LATE NIGHT TALES) — Henrique Taveira (DALLIDO.1988)" width="941" height="1672" loading="lazy" decoding="async">
+                    <img src="assets/revista_hyb/01_HYB_ED01_PAG_01_CAPA.png" alt="PÁGINA 01 / 24 — CAPA OFICIAL (LATE NIGHT TALES) — Henrique Taveira" width="941" height="1672" loading="lazy" decoding="async">
                   </div>
                   <figcaption class="plate__cap micro">
                     <span class="plate__title"><span class="mono micro--acc">01/24</span> PÁGINA 01 / 24 — CAPA OFICIAL (LATE NIGHT TALES)</span>
@@ -1588,7 +1620,7 @@
                 
                 <figure class="plate ed-col-spread-a orient-vertical" data-cat="revista_hyb" data-id="revista_hyb_005" data-reveal data-view onclick="openMagazineReader(4)" tabindex="0" role="button" aria-label="Inspecionar PÁGINA 05 / 24 — RAIO-X BOTÂNICO: CACTO ESTRUTURAL">
                   <div class="plate__media">
-                    <img src="assets/revista_hyb/05_HYB_ED01_PAG_05_CACTO.png" alt="PÁGINA 05 / 24 — RAIO-X BOTÂNICO: CACTO ESTRUTURAL — Henrique Taveira (DALLIDO.1988)" width="941" height="1672" loading="lazy" decoding="async">
+                    <img src="assets/revista_hyb/05_HYB_ED01_PAG_05_CACTO.png" alt="PÁGINA 05 / 24 — RAIO-X BOTÂNICO: CACTO ESTRUTURAL — Henrique Taveira" width="941" height="1672" loading="lazy" decoding="async">
                   </div>
                   <figcaption class="plate__cap micro">
                     <span class="plate__title"><span class="mono micro--acc">05/24</span> PÁGINA 05 / 24 — RAIO-X BOTÂNICO: CACTO ESTRUTURAL</span>
@@ -1598,7 +1630,7 @@
                 
                 <figure class="plate ed-col-spread-b orient-vertical" data-cat="revista_hyb" data-id="revista_hyb_006" data-reveal data-view onclick="openMagazineReader(5)" tabindex="0" role="button" aria-label="Inspecionar PÁGINA 06 / 24 — RAIO-X BOTÂNICO: PROTEA IMPERIAL">
                   <div class="plate__media">
-                    <img src="assets/revista_hyb/06_HYB_ED01_PAG_06_PROTEA.png" alt="PÁGINA 06 / 24 — RAIO-X BOTÂNICO: PROTEA IMPERIAL — Henrique Taveira (DALLIDO.1988)" width="941" height="1672" loading="lazy" decoding="async">
+                    <img src="assets/revista_hyb/06_HYB_ED01_PAG_06_PROTEA.png" alt="PÁGINA 06 / 24 — RAIO-X BOTÂNICO: PROTEA IMPERIAL — Henrique Taveira" width="941" height="1672" loading="lazy" decoding="async">
                   </div>
                   <figcaption class="plate__cap micro">
                     <span class="plate__title"><span class="mono micro--acc">06/24</span> PÁGINA 06 / 24 — RAIO-X BOTÂNICO: PROTEA IMPERIAL</span>
@@ -1641,7 +1673,7 @@
             
                 <figure class="plate ed-col-solo-left orient-square" data-cat="shoes" data-id="shoes_001" data-reveal data-view onclick="openLightboxById('shoes_001')" tabindex="0" role="button" aria-label="Inspecionar SHOES 2.0 — ARQUITETURA DE SALTO #05">
                   <div class="plate__media">
-                    <img src="assets/shoes/001_SHOES_2.0_005.jpg" alt="SHOES 2.0 — ARQUITETURA DE SALTO #05 — Henrique Taveira (DALLIDO.1988)" width="1024" height="1024" loading="lazy" decoding="async">
+                    <img src="assets/shoes/001_SHOES_2.0_005.jpg" alt="SHOES 2.0 — ARQUITETURA DE SALTO #05 — Henrique Taveira" width="1024" height="1024" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1652,7 +1684,7 @@
                 
                 <figure class="plate ed-col-pair-a orient-square" data-cat="shoes" data-id="shoes_002" data-reveal data-view onclick="openLightboxById('shoes_002')" tabindex="0" role="button" aria-label="Inspecionar MARY JANE — ANATOMIA AJUSTADA">
                   <div class="plate__media">
-                    <img src="assets/shoes/009_mary_jane_fitted_anatomy_1791685044423.jpg" alt="MARY JANE — ANATOMIA AJUSTADA — Henrique Taveira (DALLIDO.1988)" width="1024" height="1024" loading="lazy" decoding="async">
+                    <img src="assets/shoes/009_mary_jane_fitted_anatomy_1791685044423.jpg" alt="MARY JANE — ANATOMIA AJUSTADA — Henrique Taveira" width="1024" height="1024" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1663,7 +1695,7 @@
                 
                 <figure class="plate ed-col-pair-b ed-stagger orient-square" data-cat="shoes" data-id="shoes_003" data-reveal data-view onclick="openLightboxById('shoes_003')" tabindex="0" role="button" aria-label="Inspecionar LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL I">
                   <div class="plate__media">
-                    <img src="assets/shoes/010_ChatGPT_Image_10_de_out._de_2026_18_32_56.png" alt="LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL I — Henrique Taveira (DALLIDO.1988)" width="1182" height="1330" loading="lazy" decoding="async">
+                    <img src="assets/shoes/010_ChatGPT_Image_10_de_out._de_2026_18_32_56.png" alt="LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL I — Henrique Taveira" width="1182" height="1330" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1674,7 +1706,7 @@
                 
                 <figure class="plate ed-col-asym-narrow orient-square" data-cat="shoes" data-id="shoes_004" data-reveal data-view onclick="openLightboxById('shoes_004')" tabindex="0" role="button" aria-label="Inspecionar LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL II">
                   <div class="plate__media">
-                    <img src="assets/shoes/011_ChatGPT_Image_10_de_out._de_2026_20_03_28.png" alt="LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL II — Henrique Taveira (DALLIDO.1988)" width="1180" height="1333" loading="lazy" decoding="async">
+                    <img src="assets/shoes/011_ChatGPT_Image_10_de_out._de_2026_20_03_28.png" alt="LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL II — Henrique Taveira" width="1180" height="1333" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1685,7 +1717,7 @@
                 
                 <figure class="plate ed-col-asym-wide ed-stagger orient-horizontal" data-cat="shoes" data-id="shoes_005" data-reveal data-view onclick="openLightboxById('shoes_005')" tabindex="0" role="button" aria-label="Inspecionar LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL III">
                   <div class="plate__media">
-                    <img src="assets/shoes/012_ChatGPT_Image_10_de_out._de_2026_22_51_39.png" alt="LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL III — Henrique Taveira (DALLIDO.1988)" width="1448" height="1086" loading="lazy" decoding="async">
+                    <img src="assets/shoes/012_ChatGPT_Image_10_de_out._de_2026_22_51_39.png" alt="LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL III — Henrique Taveira" width="1448" height="1086" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1696,7 +1728,7 @@
                 
                 <figure class="plate ed-col-solo-left orient-square" data-cat="shoes" data-id="shoes_006" data-reveal data-view onclick="openLightboxById('shoes_006')" tabindex="0" role="button" aria-label="Inspecionar SÉRIE SHOES 2.0 — PRANCHA #01">
                   <div class="plate__media">
-                    <img src="assets/shoes/013_SHOES_2.0_001.jpg" alt="SÉRIE SHOES 2.0 — PRANCHA #01 — Henrique Taveira (DALLIDO.1988)" width="1024" height="1024" loading="lazy" decoding="async">
+                    <img src="assets/shoes/013_SHOES_2.0_001.jpg" alt="SÉRIE SHOES 2.0 — PRANCHA #01 — Henrique Taveira" width="1024" height="1024" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1707,7 +1739,7 @@
                 
                 <figure class="plate ed-col-pair-a orient-square" data-cat="shoes" data-id="shoes_007" data-reveal data-view onclick="openLightboxById('shoes_007')" tabindex="0" role="button" aria-label="Inspecionar SÉRIE SHOES 2.0 — PRANCHA #09">
                   <div class="plate__media">
-                    <img src="assets/shoes/014_SHOES_2.0_009.jpg" alt="SÉRIE SHOES 2.0 — PRANCHA #09 — Henrique Taveira (DALLIDO.1988)" width="1024" height="1024" loading="lazy" decoding="async">
+                    <img src="assets/shoes/014_SHOES_2.0_009.jpg" alt="SÉRIE SHOES 2.0 — PRANCHA #09 — Henrique Taveira" width="1024" height="1024" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1739,7 +1771,7 @@
             
                 <figure class="plate ed-col-pair-a orient-vertical" data-cat="boys_lambe" data-id="boys_lambe_001" data-reveal data-view onclick="openLightboxById('boys_lambe_001')" tabindex="0" role="button" aria-label="Inspecionar BOYS & A RUA — LAMBE-LAMBE I (PÁG. 21)">
                   <div class="plate__media">
-                    <img src="assets/boys_lambe/HYB_ED01_PAG_21.png" alt="BOYS & A RUA — LAMBE-LAMBE I (PÁG. 21) — Henrique Taveira (DALLIDO.1988)" width="941" height="1672" loading="lazy" decoding="async">
+                    <img src="assets/boys_lambe/HYB_ED01_PAG_21.png" alt="BOYS & A RUA — LAMBE-LAMBE I (PÁG. 21) — Henrique Taveira" width="941" height="1672" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1771,7 +1803,7 @@
             
                 <figure class="plate ed-col-solo-left orient-vertical" data-cat="acervo_materico" data-id="acervo_materico_001" data-reveal data-view onclick="openLightboxById('acervo_materico_001')" tabindex="0" role="button" aria-label="Inspecionar CORPO & IMPASTO — TENSÃO NOTURNA">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/001_ChatGPT_Image_1_de_out._de_2026_01_57_35.png" alt="CORPO & IMPASTO — TENSÃO NOTURNA — Henrique Taveira (DALLIDO.1988)" width="1122" height="1402" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/001_ChatGPT_Image_1_de_out._de_2026_01_57_35.png" alt="CORPO & IMPASTO — TENSÃO NOTURNA — Henrique Taveira" width="1122" height="1402" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1782,7 +1814,7 @@
                 
                 <figure class="plate ed-col-pair-a orient-square" data-cat="acervo_materico" data-id="acervo_materico_002" data-reveal data-view onclick="openLightboxById('acervo_materico_002')" tabindex="0" role="button" aria-label="Inspecionar ESTUDO DE PERFIL — TINTA VERMELHA">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/002_ESTUDO_PERFIL_TINTA_VERMELHA.png" alt="ESTUDO DE PERFIL — TINTA VERMELHA — Henrique Taveira (DALLIDO.1988)" width="566" height="560" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/002_ESTUDO_PERFIL_TINTA_VERMELHA.png" alt="ESTUDO DE PERFIL — TINTA VERMELHA — Henrique Taveira" width="566" height="560" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1793,7 +1825,7 @@
                 
                 <figure class="plate ed-col-pair-b ed-stagger orient-vertical" data-cat="acervo_materico" data-id="acervo_materico_003" data-reveal data-view onclick="openLightboxById('acervo_materico_003')" tabindex="0" role="button" aria-label="Inspecionar SÉRIE A DANÇA — MOVIMENTO EM ESPÁTULA I">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/004_ChatGPT_Image_28_de_set._de_2026_20_25_52.png" alt="SÉRIE A DANÇA — MOVIMENTO EM ESPÁTULA I — Henrique Taveira (DALLIDO.1988)" width="941" height="1672" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/004_ChatGPT_Image_28_de_set._de_2026_20_25_52.png" alt="SÉRIE A DANÇA — MOVIMENTO EM ESPÁTULA I — Henrique Taveira" width="941" height="1672" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1804,7 +1836,7 @@
                 
                 <figure class="plate ed-col-asym-narrow orient-horizontal" data-cat="acervo_materico" data-id="acervo_materico_004" data-reveal data-view onclick="openLightboxById('acervo_materico_004')" tabindex="0" role="button" aria-label="Inspecionar SÉRIE A DANÇA — MOVIMENTO EM ESPÁTULA II">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/005_ChatGPT_Image_28_de_set._de_2026_21_07_36.png" alt="SÉRIE A DANÇA — MOVIMENTO EM ESPÁTULA II — Henrique Taveira (DALLIDO.1988)" width="1672" height="941" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/005_ChatGPT_Image_28_de_set._de_2026_21_07_36.png" alt="SÉRIE A DANÇA — MOVIMENTO EM ESPÁTULA II — Henrique Taveira" width="1672" height="941" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1815,7 +1847,7 @@
                 
                 <figure class="plate ed-col-asym-wide ed-stagger orient-horizontal" data-cat="acervo_materico" data-id="acervo_materico_005" data-reveal data-view onclick="openLightboxById('acervo_materico_005')" tabindex="0" role="button" aria-label="Inspecionar REGISTRO DE ATELIÊ — L1010570 (MATÉRIA VIVA)">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/007_L1010570.jpg" alt="REGISTRO DE ATELIÊ — L1010570 (MATÉRIA VIVA) — Henrique Taveira (DALLIDO.1988)" width="4320" height="2432" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/007_L1010570.jpg" alt="REGISTRO DE ATELIÊ — L1010570 (MATÉRIA VIVA) — Henrique Taveira" width="4320" height="2432" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1826,7 +1858,7 @@
                 
                 <figure class="plate ed-col-solo-left orient-horizontal" data-cat="acervo_materico" data-id="acervo_materico_006" data-reveal data-view onclick="openLightboxById('acervo_materico_006')" tabindex="0" role="button" aria-label="Inspecionar REGISTRO DE ATELIÊ — L1010571 (TOPOGRAFIA DO ÓLEO)">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/008_L1010571.jpg" alt="REGISTRO DE ATELIÊ — L1010571 (TOPOGRAFIA DO ÓLEO) — Henrique Taveira (DALLIDO.1988)" width="4320" height="2432" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/008_L1010571.jpg" alt="REGISTRO DE ATELIÊ — L1010571 (TOPOGRAFIA DO ÓLEO) — Henrique Taveira" width="4320" height="2432" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1837,7 +1869,7 @@
                 
                 <figure class="plate ed-col-pair-a orient-horizontal" data-cat="acervo_materico" data-id="acervo_materico_007" data-reveal data-view onclick="openLightboxById('acervo_materico_007')" tabindex="0" role="button" aria-label="Inspecionar REGISTRO DE ATELIÊ — L1010576 (CORTE & CAMADA)">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/009_L1010576.jpg" alt="REGISTRO DE ATELIÊ — L1010576 (CORTE & CAMADA) — Henrique Taveira (DALLIDO.1988)" width="4320" height="2432" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/009_L1010576.jpg" alt="REGISTRO DE ATELIÊ — L1010576 (CORTE & CAMADA) — Henrique Taveira" width="4320" height="2432" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1848,7 +1880,7 @@
                 
                 <figure class="plate ed-col-pair-b ed-stagger orient-horizontal" data-cat="acervo_materico" data-id="acervo_materico_008" data-reveal data-view onclick="openLightboxById('acervo_materico_008')" tabindex="0" role="button" aria-label="Inspecionar SÉRIE A PISTA — ARQUITETURA DA NOITE I">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/010_ChatGPT_Image_28_de_set._de_2026_23_42_26.png" alt="SÉRIE A PISTA — ARQUITETURA DA NOITE I — Henrique Taveira (DALLIDO.1988)" width="1448" height="1086" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/010_ChatGPT_Image_28_de_set._de_2026_23_42_26.png" alt="SÉRIE A PISTA — ARQUITETURA DA NOITE I — Henrique Taveira" width="1448" height="1086" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1859,7 +1891,7 @@
                 
                 <figure class="plate ed-col-asym-narrow orient-horizontal" data-cat="acervo_materico" data-id="acervo_materico_009" data-reveal data-view onclick="openLightboxById('acervo_materico_009')" tabindex="0" role="button" aria-label="Inspecionar SÉRIE A PISTA — ARQUITETURA DA NOITE II">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/011_ChatGPT_Image_28_de_set._de_2026_23_46_32.png" alt="SÉRIE A PISTA — ARQUITETURA DA NOITE II — Henrique Taveira (DALLIDO.1988)" width="1448" height="1086" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/011_ChatGPT_Image_28_de_set._de_2026_23_46_32.png" alt="SÉRIE A PISTA — ARQUITETURA DA NOITE II — Henrique Taveira" width="1448" height="1086" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1870,7 +1902,7 @@
                 
                 <figure class="plate ed-col-asym-wide ed-stagger orient-square" data-cat="acervo_materico" data-id="acervo_materico_010" data-reveal data-view onclick="openLightboxById('acervo_materico_010')" tabindex="0" role="button" aria-label="Inspecionar SÉRIE A PISTA — FRAGMENTO CENTRAL (1:1)">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/012_ChatGPT_Image_28_de_set._de_2026_23_50_21.png" alt="SÉRIE A PISTA — FRAGMENTO CENTRAL (1:1) — Henrique Taveira (DALLIDO.1988)" width="1254" height="1254" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/012_ChatGPT_Image_28_de_set._de_2026_23_50_21.png" alt="SÉRIE A PISTA — FRAGMENTO CENTRAL (1:1) — Henrique Taveira" width="1254" height="1254" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1881,7 +1913,7 @@
                 
                 <figure class="plate ed-col-solo-left orient-vertical" data-cat="acervo_materico" data-id="acervo_materico_011" data-reveal data-view onclick="openLightboxById('acervo_materico_011')" tabindex="0" role="button" aria-label="Inspecionar SÉRIE A PISTA — VERTICALIDADE NOTURNA">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/013_ChatGPT_Image_29_de_set._de_2026_00_35_41.png" alt="SÉRIE A PISTA — VERTICALIDADE NOTURNA — Henrique Taveira (DALLIDO.1988)" width="1122" height="1402" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/013_ChatGPT_Image_29_de_set._de_2026_00_35_41.png" alt="SÉRIE A PISTA — VERTICALIDADE NOTURNA — Henrique Taveira" width="1122" height="1402" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1892,7 +1924,7 @@
                 
                 <figure class="plate ed-col-full ed-strip orient-strip" data-cat="acervo_materico" data-id="acervo_materico_012" data-reveal data-view onclick="openLightboxById('acervo_materico_012')" tabindex="0" role="button" aria-label="Inspecionar DOSSIÊ COMPLETO BEHANCE — SÉRIE A PISTA">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/014_DALLIDO_1988_A_PISTA_BEHANCE.jpg" alt="DOSSIÊ COMPLETO BEHANCE — SÉRIE A PISTA — Henrique Taveira (DALLIDO.1988)" width="1920" height="10864" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/014_DALLIDO_1988_A_PISTA_BEHANCE.jpg" alt="DOSSIÊ COMPLETO BEHANCE — SÉRIE A PISTA — Henrique Taveira" width="1920" height="10864" loading="lazy" decoding="async">
                     <span class="strip-badge micro mono">PRANCHA LONGA BEHANCE · CLIQUE PARA EXPANDIR</span>
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1903,7 +1935,7 @@
                 
                 <figure class="plate ed-col-pair-b ed-stagger orient-horizontal" data-cat="acervo_materico" data-id="acervo_materico_013" data-reveal data-view onclick="openLightboxById('acervo_materico_013')" tabindex="0" role="button" aria-label="Inspecionar REGISTRO DE ATELIÊ — L1010595 (OBRA EM PROCESSO)">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/015_L1010595.jpg" alt="REGISTRO DE ATELIÊ — L1010595 (OBRA EM PROCESSO) — Henrique Taveira (DALLIDO.1988)" width="2048" height="1536" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/015_L1010595.jpg" alt="REGISTRO DE ATELIÊ — L1010595 (OBRA EM PROCESSO) — Henrique Taveira" width="2048" height="1536" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1914,7 +1946,7 @@
                 
                 <figure class="plate ed-col-asym-narrow orient-vertical" data-cat="acervo_materico" data-id="acervo_materico_014" data-reveal data-view onclick="openLightboxById('acervo_materico_014')" tabindex="0" role="button" aria-label="Inspecionar CURADORIA GALERIA ESPECTRO — A PISTA (4:5)">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/016_espectro-ig-1080x1440_5.png" alt="CURADORIA GALERIA ESPECTRO — A PISTA (4:5) — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/016_espectro-ig-1080x1440_5.png" alt="CURADORIA GALERIA ESPECTRO — A PISTA (4:5) — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1925,7 +1957,7 @@
                 
                 <figure class="plate ed-col-asym-wide ed-stagger orient-vertical" data-cat="acervo_materico" data-id="acervo_materico_015" data-reveal data-view onclick="openLightboxById('acervo_materico_015')" tabindex="0" role="button" aria-label="Inspecionar AMBIENTAÇÃO DE ACERVO — CANVAS EM MOLDURA PRETA">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/017_mockup-canvas-preto.jpg" alt="AMBIENTAÇÃO DE ACERVO — CANVAS EM MOLDURA PRETA — Henrique Taveira (DALLIDO.1988)" width="896" height="1200" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/017_mockup-canvas-preto.jpg" alt="AMBIENTAÇÃO DE ACERVO — CANVAS EM MOLDURA PRETA — Henrique Taveira" width="896" height="1200" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1936,7 +1968,7 @@
                 
                 <figure class="plate ed-col-solo-left orient-square" data-cat="acervo_materico" data-id="acervo_materico_016" data-reveal data-view onclick="openLightboxById('acervo_materico_016')" tabindex="0" role="button" aria-label="Inspecionar ESTUDO AUTORAL — COMPOSIÇÃO MATÉRICA">
                   <div class="plate__media">
-                    <img src="assets/acervo_materico/021_ChatGPT_Image_21_de_set._de_2026_08_03_09.png" alt="ESTUDO AUTORAL — COMPOSIÇÃO MATÉRICA — Henrique Taveira (DALLIDO.1988)" width="1312" height="1199" loading="lazy" decoding="async">
+                    <img src="assets/acervo_materico/021_ChatGPT_Image_21_de_set._de_2026_08_03_09.png" alt="ESTUDO AUTORAL — COMPOSIÇÃO MATÉRICA — Henrique Taveira" width="1312" height="1199" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1973,7 +2005,7 @@
                         
                 <figure class="plate ed-col-spread-a orient-vertical" data-cat="bureau" data-id="bureau_002" data-reveal data-view onclick="openLightboxById('bureau_002')" tabindex="0" role="button" aria-label="Inspecionar CAMPANHA DESERTO & CONCRETO — 01 (MATRIZ CACTOS)">
                   <div class="plate__media">
-                    <img src="assets/bureau/08-10-2026%20CAMPANHA/cactos%2001.jpg" alt="CAMPANHA DESERTO & CONCRETO — 01 (MATRIZ CACTOS) — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/08-10-2026%20CAMPANHA/cactos%2001.jpg" alt="CAMPANHA DESERTO & CONCRETO — 01 (MATRIZ CACTOS) — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1984,7 +2016,7 @@
                 
                 <figure class="plate ed-col-spread-b orient-vertical" data-cat="bureau" data-id="bureau_003" data-reveal data-view onclick="openLightboxById('bureau_003')" tabindex="0" role="button" aria-label="Inspecionar CASA ROCHOSA — 02 (MATRIZ ARQUITETÔNICA)">
                   <div class="plate__media">
-                    <img src="assets/bureau/08-10-2026%20CAMPANHA/rochosa%2002.jpg" alt="CASA ROCHOSA — 02 (MATRIZ ARQUITETÔNICA) — Henrique Taveira (DALLIDO.1988)" width="1086" height="1448" loading="lazy" decoding="async">
+                    <img src="assets/bureau/08-10-2026%20CAMPANHA/rochosa%2002.jpg" alt="CASA ROCHOSA — 02 (MATRIZ ARQUITETÔNICA) — Henrique Taveira" width="1086" height="1448" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -1995,7 +2027,7 @@
                 
                 <figure class="plate ed-col-spread-a orient-vertical" data-cat="bureau" data-id="bureau_004" data-reveal data-view onclick="openLightboxById('bureau_004')" tabindex="0" role="button" aria-label="Inspecionar FACHADA ESPELHADA — 03 (MATRIZ MONOLÍTICA)">
                   <div class="plate__media">
-                    <img src="assets/bureau/08-10-2026%20CAMPANHA/fachada%2003.jpg" alt="FACHADA ESPELHADA — 03 (MATRIZ MONOLÍTICA) — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/08-10-2026%20CAMPANHA/fachada%2003.jpg" alt="FACHADA ESPELHADA — 03 (MATRIZ MONOLÍTICA) — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2011,7 +2043,7 @@
                         
                 <figure class="plate ed-col-pair-b ed-stagger orient-vertical" data-cat="bureau" data-id="bureau_005" data-reveal data-view onclick="openLightboxById('bureau_005')" tabindex="0" role="button" aria-label="Inspecionar GUIA DE FORMATOS & ESCALA — LÂMINA 01/05 (ABERTURA)">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-10-CARR%20FORMATOS/01.jpg" alt="GUIA DE FORMATOS & ESCALA — LÂMINA 01/05 (ABERTURA) — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-10-CARR%20FORMATOS/01.jpg" alt="GUIA DE FORMATOS & ESCALA — LÂMINA 01/05 (ABERTURA) — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2022,7 +2054,7 @@
                 
                 <figure class="plate ed-col-pair-a orient-vertical" data-cat="bureau" data-id="bureau_006" data-reveal data-view onclick="openLightboxById('bureau_006')" tabindex="0" role="button" aria-label="Inspecionar SISTEMA DE PROPORÇÕES — LÂMINA 02/05">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-10-CARR%20FORMATOS/02.png" alt="SISTEMA DE PROPORÇÕES — LÂMINA 02/05 — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-10-CARR%20FORMATOS/02.png" alt="SISTEMA DE PROPORÇÕES — LÂMINA 02/05 — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2033,7 +2065,7 @@
                 
                 <figure class="plate ed-col-pair-b ed-stagger orient-vertical" data-cat="bureau" data-id="bureau_007" data-reveal data-view onclick="openLightboxById('bureau_007')" tabindex="0" role="button" aria-label="Inspecionar SISTEMA DE PROPORÇÕES — LÂMINA 03/05">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-10-CARR%20FORMATOS/03.png" alt="SISTEMA DE PROPORÇÕES — LÂMINA 03/05 — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-10-CARR%20FORMATOS/03.png" alt="SISTEMA DE PROPORÇÕES — LÂMINA 03/05 — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2044,7 +2076,7 @@
                 
                 <figure class="plate ed-col-solo-left orient-vertical" data-cat="bureau" data-id="bureau_008" data-reveal data-view onclick="openLightboxById('bureau_008')" tabindex="0" role="button" aria-label="Inspecionar SISTEMA DE PROPORÇÕES — LÂMINA 04/05">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-10-CARR%20FORMATOS/04.png" alt="SISTEMA DE PROPORÇÕES — LÂMINA 04/05 — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-10-CARR%20FORMATOS/04.png" alt="SISTEMA DE PROPORÇÕES — LÂMINA 04/05 — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2055,7 +2087,7 @@
                 
                 <figure class="plate ed-col-pair-b ed-stagger orient-vertical" data-cat="bureau" data-id="bureau_009" data-reveal data-view onclick="openLightboxById('bureau_009')" tabindex="0" role="button" aria-label="Inspecionar SISTEMA DE PROPORÇÕES — LÂMINA 05/05 (FECHAMENTO)">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-10-CARR%20FORMATOS/05.png" alt="SISTEMA DE PROPORÇÕES — LÂMINA 05/05 (FECHAMENTO) — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-10-CARR%20FORMATOS/05.png" alt="SISTEMA DE PROPORÇÕES — LÂMINA 05/05 (FECHAMENTO) — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2071,7 +2103,7 @@
                         
                 <figure class="plate ed-col-pair-a orient-vertical" data-cat="bureau" data-id="bureau_010" data-reveal data-view onclick="openLightboxById('bureau_010')" tabindex="0" role="button" aria-label="Inspecionar ENSAIO CURATORIAL THAIS — LÂMINA 01/04">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-02-CARR%20THAIS/01.png" alt="ENSAIO CURATORIAL THAIS — LÂMINA 01/04 — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-02-CARR%20THAIS/01.png" alt="ENSAIO CURATORIAL THAIS — LÂMINA 01/04 — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2082,7 +2114,7 @@
                 
                 <figure class="plate ed-col-pair-b ed-stagger orient-vertical" data-cat="bureau" data-id="bureau_011" data-reveal data-view onclick="openLightboxById('bureau_011')" tabindex="0" role="button" aria-label="Inspecionar ENSAIO CURATORIAL THAIS — LÂMINA 02/04">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-02-CARR%20THAIS/02.png" alt="ENSAIO CURATORIAL THAIS — LÂMINA 02/04 — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-02-CARR%20THAIS/02.png" alt="ENSAIO CURATORIAL THAIS — LÂMINA 02/04 — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2093,7 +2125,7 @@
                 
                 <figure class="plate ed-col-pair-a orient-vertical" data-cat="bureau" data-id="bureau_012" data-reveal data-view onclick="openLightboxById('bureau_012')" tabindex="0" role="button" aria-label="Inspecionar ENSAIO CURATORIAL THAIS — LÂMINA 03/04">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-02-CARR%20THAIS/03.png" alt="ENSAIO CURATORIAL THAIS — LÂMINA 03/04 — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-02-CARR%20THAIS/03.png" alt="ENSAIO CURATORIAL THAIS — LÂMINA 03/04 — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2104,7 +2136,7 @@
                 
                 <figure class="plate ed-col-pair-b ed-stagger orient-vertical" data-cat="bureau" data-id="bureau_013" data-reveal data-view onclick="openLightboxById('bureau_013')" tabindex="0" role="button" aria-label="Inspecionar ENSAIO CURATORIAL THAIS — LÂMINA 04/04">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-02-CARR%20THAIS/04.png" alt="ENSAIO CURATORIAL THAIS — LÂMINA 04/04 — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-02-CARR%20THAIS/04.png" alt="ENSAIO CURATORIAL THAIS — LÂMINA 04/04 — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2120,7 +2152,7 @@
                         
                 <figure class="plate ed-col-spread-a orient-vertical" data-cat="bureau" data-id="bureau_014" data-reveal data-view onclick="openLightboxById('bureau_014')" tabindex="0" role="button" aria-label="Inspecionar POST 01B — THE TEN LARGEST NO. 3 (YOUTH, 1907) · CORTE EDITORIAL 3:4">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2001%20-1080x1440.png" alt="POST 01B — THE TEN LARGEST NO. 3 (YOUTH, 1907) · CORTE EDITORIAL 3:4 — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2001%20-1080x1440.png" alt="POST 01B — THE TEN LARGEST NO. 3 (YOUTH, 1907) · CORTE EDITORIAL 3:4 — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2131,7 +2163,7 @@
                 
                 <figure class="plate ed-col-spread-b orient-vertical" data-cat="bureau" data-id="bureau_015" data-reveal data-view onclick="openLightboxById('bureau_015')" tabindex="0" role="button" aria-label="Inspecionar POST 02B — THE TEN LARGEST NO. 5 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2002%20-1080x1440%20%281%29.png" alt="POST 02B — THE TEN LARGEST NO. 5 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4 — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2002%20-1080x1440%20%281%29.png" alt="POST 02B — THE TEN LARGEST NO. 5 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4 — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2142,7 +2174,7 @@
                 
                 <figure class="plate ed-col-spread-a orient-vertical" data-cat="bureau" data-id="bureau_016" data-reveal data-view onclick="openLightboxById('bureau_016')" tabindex="0" role="button" aria-label="Inspecionar POST 03B — THE TEN LARGEST NO. 6 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2003%20-1080x1440%20%282%29.png" alt="POST 03B — THE TEN LARGEST NO. 6 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4 — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2003%20-1080x1440%20%282%29.png" alt="POST 03B — THE TEN LARGEST NO. 6 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4 — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2153,7 +2185,7 @@
                 
                 <figure class="plate ed-col-spread-b orient-vertical" data-cat="bureau" data-id="bureau_017" data-reveal data-view onclick="openLightboxById('bureau_017')" tabindex="0" role="button" aria-label="Inspecionar POST 04B — THE TEN LARGEST NO. 7 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2004%20-1080x1440%20%282%29.png" alt="POST 04B — THE TEN LARGEST NO. 7 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4 — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2004%20-1080x1440%20%282%29.png" alt="POST 04B — THE TEN LARGEST NO. 7 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4 — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2164,7 +2196,7 @@
                 
                 <figure class="plate ed-col-spread-a orient-vertical" data-cat="bureau" data-id="bureau_018" data-reveal data-view onclick="openLightboxById('bureau_018')" tabindex="0" role="button" aria-label="Inspecionar POST 05B — THE TEN LARGEST NO. 8 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2005%20-1080x1440%20%282%29.png" alt="POST 05B — THE TEN LARGEST NO. 8 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4 — Henrique Taveira (DALLIDO.1988)" width="1080" height="1440" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2005%20-1080x1440%20%282%29.png" alt="POST 05B — THE TEN LARGEST NO. 8 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4 — Henrique Taveira" width="1080" height="1440" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2180,7 +2212,7 @@
                         
                 <figure class="plate ed-col-solo-right orient-vertical" data-cat="bureau" data-id="bureau_019" data-reveal data-view onclick="openLightboxById('bureau_019')" tabindex="0" role="button" aria-label="Inspecionar STORIES HILMA AF KLINT — DIÁLOGOS GALERIA ESPECTRO (9:16)">
                   <div class="plate__media">
-                    <img src="assets/bureau/2026-10-16-Stories%20hilma/WhatsApp%20Image%202026-10-15%20at%2018.39.04.jpeg" alt="STORIES HILMA AF KLINT — DIÁLOGOS GALERIA ESPECTRO (9:16) — Henrique Taveira (DALLIDO.1988)" width="900" height="1600" loading="lazy" decoding="async">
+                    <img src="assets/bureau/2026-10-16-Stories%20hilma/WhatsApp%20Image%202026-10-15%20at%2018.39.04.jpeg" alt="STORIES HILMA AF KLINT — DIÁLOGOS GALERIA ESPECTRO (9:16) — Henrique Taveira" width="900" height="1600" loading="lazy" decoding="async">
                     
                   </div>
                   <figcaption class="plate__cap micro">
@@ -2278,13 +2310,13 @@
         <ul>
           <li><a href="mailto:henrique992338736@gmail.com">henrique992338736@gmail.com</a></li>
           <li><a href="tel:+5511950704952">+55 11 95070-4952</a></li>
-          <li><a href="https://instagram.com/dallido.1988" target="_blank" rel="noreferrer">@dallido.1988 ↗</a></li>
+          <li><a href="https://instagram.com/estudio_hyb" target="_blank" rel="noreferrer">@estudio_hyb ↗</a></li>
           <li><a href="https://instagram.com/fariatitan" target="_blank" rel="noreferrer">@fariatitan ↗</a></li>
         </ul>
       </div>
     </div>
     <div class="micro mono" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0 36px">
-      <span>© 2026 HYB — STUDIO · Henrique Taveira Ferreira (DALLIDO.1988)</span>
+      <span>© 2026 HYB — STUDIO · Henrique Taveira Ferreira</span>
       <span>São Paulo · Brasil</span>
       <span data-prog>000%</span>
     </div>
@@ -2320,7 +2352,7 @@
 
   <!-- SCRIPTS: PROTOTIPO-EDITORIAL INTERACTIONS + ZARA DENSITY + LIGHTBOX -->
   <script>
-    const ALL_WORKS = [{"id": "revista_hyb_001", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/01_HYB_ED01_PAG_01_CAPA.png", "path": "assets/revista_hyb/01_HYB_ED01_PAG_01_CAPA.png", "title": "PÁGINA 01 / 24 — CAPA OFICIAL (LATE NIGHT TALES)", "caption": "Capa inaugural da Revista HYB Ed. 001: arte, imagem, processo e noites.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_002", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/02_HYB_ED01_PAG_02_CONTRA_CAPA.png", "path": "assets/revista_hyb/02_HYB_ED01_PAG_02_CONTRA_CAPA.png", "title": "PÁGINA 02 / 24 — CONTRA-CAPA & EXPEDIENTE", "caption": "Segunda capa, ficha catalográfica e abertura do volume.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 1080, "h": 1920, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_003", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/03_HYB_ED01_PAG_03_NOTA_DO_EDITOR.png", "path": "assets/revista_hyb/03_HYB_ED01_PAG_03_NOTA_DO_EDITOR.png", "title": "PÁGINA 03 / 24 — NOTA DO EDITOR (DALLIDO.1988)", "caption": "Manifesto de abertura sobre permanência editorial e o ateliê híbrido.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_004", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/04_HYB_ED01_PAG_04_A_FLOR_DESOSSADA.png", "path": "assets/revista_hyb/04_HYB_ED01_PAG_04_A_FLOR_DESOSSADA.png", "title": "PÁGINA 04 / 24 — A FLOR DESOSSADA (ABERTURA)", "caption": "Introdução ao ensaio de radiografia botânica e alta costura vegetal.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_005", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/05_HYB_ED01_PAG_05_CACTO.png", "path": "assets/revista_hyb/05_HYB_ED01_PAG_05_CACTO.png", "title": "PÁGINA 05 / 24 — RAIO-X BOTÂNICO: CACTO ESTRUTURAL", "caption": "Dissecação luminosa de espinhos e arquitetura interna sob fundo abissal.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_006", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/06_HYB_ED01_PAG_06_PROTEA.png", "path": "assets/revista_hyb/06_HYB_ED01_PAG_06_PROTEA.png", "title": "PÁGINA 06 / 24 — RAIO-X BOTÂNICO: PROTEA IMPERIAL", "caption": "Morfologia translúcida e densidade têxtil da inflorescência.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_007", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/07_HYB_ED01_PAG_07_BANANAS.png", "path": "assets/revista_hyb/07_HYB_ED01_PAG_07_BANANAS.png", "title": "PÁGINA 07 / 24 — RAIO-X BOTÂNICO: BANANEIRA TROPICAL", "caption": "Fricção entre matéria orgânica brasileira e precisão clínica de laboratório.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_008", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/08_HYB_ED01_PAG_08_REGINAE.png", "path": "assets/revista_hyb/08_HYB_ED01_PAG_08_REGINAE.png", "title": "PÁGINA 08 / 24 — RAIO-X BOTÂNICO: STRELITZIA REGINAE", "caption": "Geometria aguda e nervuras espectrais em câmara escura.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_009", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/09_HYB_ED01_PAG_09_PAPOULA.png", "path": "assets/revista_hyb/09_HYB_ED01_PAG_09_PAPOULA.png", "title": "PÁGINA 09 / 24 — RAIO-X BOTÂNICO: PAPOULA NOTURNA", "caption": "Fechamento do caderno botânico: membranas florais em suspensão.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_010", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/10_HYB_ED01_PAG_10.png", "path": "assets/revista_hyb/10_HYB_ED01_PAG_10.png", "title": "PÁGINA 10 / 24 — CADERNO SHOES: ABERTURA", "caption": "Do fetiche à matéria artesanal: início do dossiê de calçados-escultura.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_011", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/11_HYB_ED01_PAG_11.png", "path": "assets/revista_hyb/11_HYB_ED01_PAG_11.png", "title": "PÁGINA 11 / 24 — CADERNO SHOES: LINHA DE FORÇA", "caption": "Estudo de curvatura, couro moldado e tensão sobre o solo.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_012", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/12_HYB_ED01_PAG_12.png", "path": "assets/revista_hyb/12_HYB_ED01_PAG_12.png", "title": "PÁGINA 12 / 24 — CADERNO SHOES: PERFIL ESTRUTURAL", "caption": "Engenharia de salto e equilíbrio tratada como escultura contemporânea.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_013", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/13_HYB_ED01_PAG_13.png", "path": "assets/revista_hyb/13_HYB_ED01_PAG_13.png", "title": "PÁGINA 13 / 24 — CADERNO SHOES: MATÉRIA & BRILHO", "caption": "Contraste especular e acabamento artesanal em estúdio.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_014", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/14_HYB_ED01_PAG_14.png", "path": "assets/revista_hyb/14_HYB_ED01_PAG_14.png", "title": "PÁGINA 14 / 24 — CADERNO SHOES: TENSÃO MECÂNICA", "caption": "Diálogo entre ergonomia extrema e desenho autoral.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_015", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/15_HYB_ED01_PAG_15.png", "path": "assets/revista_hyb/15_HYB_ED01_PAG_15.png", "title": "PÁGINA 15 / 24 — CADERNO SHOES: ENSAIO COMPLETO", "caption": "Diagramação vertical integrando fotografia de produto e tipografia técnica.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_016", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/16_HYB_ED01_PAG_16.png", "path": "assets/revista_hyb/16_HYB_ED01_PAG_16.png", "title": "PÁGINA 16 / 24 — CADERNO SHOES: FECHAMENTO", "caption": "Síntese visual do arquivo de calçados da Edição 001.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_017", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/17_HYB_ED01_PAG_17.png", "path": "assets/revista_hyb/17_HYB_ED01_PAG_17.png", "title": "PÁGINA 17 / 24 — CRÔNICA DE ATELIÊ & NOITE", "caption": "Transição narrativa para o caderno literário e documental da revista.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 1080, "h": 1920, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_018", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/18_HYB_ED01_PAG_18.png", "path": "assets/revista_hyb/18_HYB_ED01_PAG_18.png", "title": "PÁGINA 18 / 24 — ENSAIO MACABÉA & IMAGEM", "caption": "Diálogo entre literatura, pintura e presença dramática.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 1080, "h": 1920, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_019", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/19_HYB_ED01_PAG_19.png", "path": "assets/revista_hyb/19_HYB_ED01_PAG_19.png", "title": "PÁGINA 19 / 24 — DÍPTICO DOCUMENTAL I: A MÁSCARA QUE CAIU NA FARIA LIMA", "caption": "Crônica 32 — Parte A: o dado falso e a engenharia de sobrevivência.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 1080, "h": 1920, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_020", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/20_HYB_ED01_PAG_20.png", "path": "assets/revista_hyb/20_HYB_ED01_PAG_20.png", "title": "PÁGINA 20 / 24 — DÍPTICO DOCUMENTAL II: A ROSA BRANCA DE VERÔNICA", "caption": "Crônica 32 — Parte B: o retorno da galeria e a verdade curatorial.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 1080, "h": 1920, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_021", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/21_HYB_ED01_PAG_21.png", "path": "assets/revista_hyb/21_HYB_ED01_PAG_21.png", "title": "PÁGINA 21 / 24 — BOYS & A RUA: LAMBE-LAMBE I", "caption": "Abertura do caderno urbano: cartazismo, papel rasgado e muro.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_022", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/22_HYB_ED01_PAG_22.png", "path": "assets/revista_hyb/22_HYB_ED01_PAG_22.png", "title": "PÁGINA 22 / 24 — BOYS & A RUA: LAMBE-LAMBE II", "caption": "Pop Art contemporânea, tipografia de choque e afeto urbano.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_023", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/23_HYB_ED01_PAG_23.png", "path": "assets/revista_hyb/23_HYB_ED01_PAG_23.png", "title": "PÁGINA 23 / 24 — BOYS & A RUA: LAMBE-LAMBE III", "caption": "Colagem ácida de rua: o pôster como pele efêmera da cidade.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_024", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/24_HYB_ED01_PAG_24.png", "path": "assets/revista_hyb/24_HYB_ED01_PAG_24.png", "title": "PÁGINA 24 / 24 — BOYS & A RUA: LAMBE-LAMBE IV (FECHAMENTO)", "caption": "Quarta capa e encerramento da Edição 001 — Late Night Tales.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "shoes_001", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/001_SHOES_2.0_005.jpg", "path": "assets/shoes/001_SHOES_2.0_005.jpg", "title": "SHOES 2.0 — ARQUITETURA DE SALTO #05", "caption": "Pintura autoral e escultura de calçado tratada como objeto de equilíbrio.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1024, "h": 1024, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "shoes_002", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/009_mary_jane_fitted_anatomy_1791685044423.jpg", "path": "assets/shoes/009_mary_jane_fitted_anatomy_1791685044423.jpg", "title": "MARY JANE — ANATOMIA AJUSTADA", "caption": "Releitura estrutural do clássico Mary Jane sob ótica escultural.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1024, "h": 1024, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "shoes_003", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/010_ChatGPT_Image_10_de_out._de_2026_18_32_56.png", "path": "assets/shoes/010_ChatGPT_Image_10_de_out._de_2026_18_32_56.png", "title": "LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL I", "caption": "Prototipagem visual de volume, sola e torção de materiais.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1182, "h": 1330, "orient": "square", "aspect": "FORMATO NATIVO"}, {"id": "shoes_004", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/011_ChatGPT_Image_10_de_out._de_2026_20_03_28.png", "path": "assets/shoes/011_ChatGPT_Image_10_de_out._de_2026_20_03_28.png", "title": "LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL II", "caption": "Iluminação rasante destacando costuras e arestas de construção.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1180, "h": 1333, "orient": "square", "aspect": "FORMATO NATIVO"}, {"id": "shoes_005", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/012_ChatGPT_Image_10_de_out._de_2026_22_51_39.png", "path": "assets/shoes/012_ChatGPT_Image_10_de_out._de_2026_22_51_39.png", "title": "LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL III", "caption": "Investigação de silhueta monolítica e peso visual.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1448, "h": 1086, "orient": "horizontal", "aspect": "4:3 HORIZONTAL"}, {"id": "shoes_006", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/013_SHOES_2.0_001.jpg", "path": "assets/shoes/013_SHOES_2.0_001.jpg", "title": "SÉRIE SHOES 2.0 — PRANCHA #01", "caption": "Registro de catálogo de alta precisão para arquivo de design.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1024, "h": 1024, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "shoes_007", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/014_SHOES_2.0_009.jpg", "path": "assets/shoes/014_SHOES_2.0_009.jpg", "title": "SÉRIE SHOES 2.0 — PRANCHA #09", "caption": "Variação cromática e acabamento acetinado de ateliê.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1024, "h": 1024, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "boys_lambe_001", "cat": "boys_lambe", "actNum": "ATO 03", "actTitle": "Série Boys &amp; A Rua — Lambe-Lambe", "url": "assets/boys_lambe/HYB_ED01_PAG_21.png", "path": "assets/boys_lambe/HYB_ED01_PAG_21.png", "title": "BOYS & A RUA — LAMBE-LAMBE I (PÁG. 21)", "caption": "Cartazismo urbano, sobreposição de papel rasgado e presença física no muro.", "series": "ATO 03 // SÉRIE BOYS & A RUA — LAMBE-LAMBE", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "acervo_materico_001", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/001_ChatGPT_Image_1_de_out._de_2026_01_57_35.png", "path": "assets/acervo_materico/001_ChatGPT_Image_1_de_out._de_2026_01_57_35.png", "title": "CORPO & IMPASTO — TENSÃO NOTURNA", "caption": "Óleo e carga matérica densa explorando a anatomia sob luz dramática.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1122, "h": 1402, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "acervo_materico_002", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/002_ESTUDO_PERFIL_TINTA_VERMELHA.png", "path": "assets/acervo_materico/002_ESTUDO_PERFIL_TINTA_VERMELHA.png", "title": "ESTUDO DE PERFIL — TINTA VERMELHA", "caption": "Carmim de ateliê e gesto incisivo sobre superfície escura.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 566, "h": 560, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "acervo_materico_003", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/004_ChatGPT_Image_28_de_set._de_2026_20_25_52.png", "path": "assets/acervo_materico/004_ChatGPT_Image_28_de_set._de_2026_20_25_52.png", "title": "SÉRIE A DANÇA — MOVIMENTO EM ESPÁTULA I", "caption": "Coreografia de massa pictórica, atrito e velocidade do gesto.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "acervo_materico_004", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/005_ChatGPT_Image_28_de_set._de_2026_21_07_36.png", "path": "assets/acervo_materico/005_ChatGPT_Image_28_de_set._de_2026_21_07_36.png", "title": "SÉRIE A DANÇA — MOVIMENTO EM ESPÁTULA II", "caption": "Corpos em fusão cromática entre ocre, carmim e sombra profunda.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1672, "h": 941, "orient": "horizontal", "aspect": "16:9 PANORÂMICO"}, {"id": "acervo_materico_005", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/007_L1010570.jpg", "path": "assets/acervo_materico/007_L1010570.jpg", "title": "REGISTRO DE ATELIÊ — L1010570 (MATÉRIA VIVA)", "caption": "Fotografia direta da superfície da tela: relevo, sulcos da espátula e brilho do óleo.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 4320, "h": 2432, "orient": "horizontal", "aspect": "16:9 PANORÂMICO"}, {"id": "acervo_materico_006", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/008_L1010571.jpg", "path": "assets/acervo_materico/008_L1010571.jpg", "title": "REGISTRO DE ATELIÊ — L1010571 (TOPOGRAFIA DO ÓLEO)", "caption": "Macro-textura comprovando a fatura manual e o relevo tridimensional da pintura.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 4320, "h": 2432, "orient": "horizontal", "aspect": "16:9 PANORÂMICO"}, {"id": "acervo_materico_007", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/009_L1010576.jpg", "path": "assets/acervo_materico/009_L1010576.jpg", "title": "REGISTRO DE ATELIÊ — L1010576 (CORTE & CAMADA)", "caption": "Registro documental de processo no ateliê físico de Henrique Taveira.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 4320, "h": 2432, "orient": "horizontal", "aspect": "16:9 PANORÂMICO"}, {"id": "acervo_materico_008", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/010_ChatGPT_Image_28_de_set._de_2026_23_42_26.png", "path": "assets/acervo_materico/010_ChatGPT_Image_28_de_set._de_2026_23_42_26.png", "title": "SÉRIE A PISTA — ARQUITETURA DA NOITE I", "caption": "A energia cinética da pista traduzida em planos de luz e massa pictórica.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1448, "h": 1086, "orient": "horizontal", "aspect": "4:3 HORIZONTAL"}, {"id": "acervo_materico_009", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/011_ChatGPT_Image_28_de_set._de_2026_23_46_32.png", "path": "assets/acervo_materico/011_ChatGPT_Image_28_de_set._de_2026_23_46_32.png", "title": "SÉRIE A PISTA — ARQUITETURA DA NOITE II", "caption": "Estudo horizontal de atmosfera, fumaça luminosa e presença corporal.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1448, "h": 1086, "orient": "horizontal", "aspect": "4:3 HORIZONTAL"}, {"id": "acervo_materico_010", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/012_ChatGPT_Image_28_de_set._de_2026_23_50_21.png", "path": "assets/acervo_materico/012_ChatGPT_Image_28_de_set._de_2026_23_50_21.png", "title": "SÉRIE A PISTA — FRAGMENTO CENTRAL (1:1)", "caption": "Composição quadrada de alta concentração cromática e tensão espacial.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1254, "h": 1254, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "acervo_materico_011", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/013_ChatGPT_Image_29_de_set._de_2026_00_35_41.png", "path": "assets/acervo_materico/013_ChatGPT_Image_29_de_set._de_2026_00_35_41.png", "title": "SÉRIE A PISTA — VERTICALIDADE NOTURNA", "caption": "Confronto direto com a tela em proporção clássica de galeria.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1122, "h": 1402, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "acervo_materico_012", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/014_DALLIDO_1988_A_PISTA_BEHANCE.jpg", "path": "assets/acervo_materico/014_DALLIDO_1988_A_PISTA_BEHANCE.jpg", "title": "DOSSIÊ COMPLETO BEHANCE — SÉRIE A PISTA", "caption": "Apresentação integral da série A Pista com vistas de ambientação e close-ups de textura.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1920, "h": 10864, "orient": "strip", "aspect": "PRANCHA CONTÍNUA"}, {"id": "acervo_materico_013", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/015_L1010595.jpg", "path": "assets/acervo_materico/015_L1010595.jpg", "title": "REGISTRO DE ATELIÊ — L1010595 (OBRA EM PROCESSO)", "caption": "Documentação fotográfica crua do embate físico com o suporte.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 2048, "h": 1536, "orient": "horizontal", "aspect": "4:3 HORIZONTAL"}, {"id": "acervo_materico_014", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/016_espectro-ig-1080x1440_5.png", "path": "assets/acervo_materico/016_espectro-ig-1080x1440_5.png", "title": "CURADORIA GALERIA ESPECTRO — A PISTA (4:5)", "caption": "Peça de posicionamento editorial integrando acervo autoral e mercado de arte.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "acervo_materico_015", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/017_mockup-canvas-preto.jpg", "path": "assets/acervo_materico/017_mockup-canvas-preto.jpg", "title": "AMBIENTAÇÃO DE ACERVO — CANVAS EM MOLDURA PRETA", "caption": "Estudo de escala e presença arquitetônica da obra em parede monumental.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 896, "h": 1200, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "acervo_materico_016", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/021_ChatGPT_Image_21_de_set._de_2026_08_03_09.png", "path": "assets/acervo_materico/021_ChatGPT_Image_21_de_set._de_2026_08_03_09.png", "title": "ESTUDO AUTORAL — COMPOSIÇÃO MATÉRICA", "caption": "Síntese entre gesto expressionista e controle estrutural de cor.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1312, "h": 1199, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "bureau_001", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/001_CAPA_CADERNO_DE_BRANDING_BUREAU_MONUMENTAL.jpg", "path": "assets/bureau/001_CAPA_CADERNO_DE_BRANDING_BUREAU_MONUMENTAL.jpg", "title": "CADERNO DE BRANDING — HYB STUDIO (CAPA MONUMENTAL)", "caption": "Encadernação em linho carvão profundo unindo tipografia suíça, pintura matérica a óleo e arquitetura brutalista em concreto.", "series": "PEÇA MATRIZ // MONOGRAFIA DE BRANDING", "w": 896, "h": 1200, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_002", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/08-10-2026%20CAMPANHA/cactos%2001.jpg", "path": "assets/bureau/08-10-2026 CAMPANHA/cactos 01.jpg", "title": "CAMPANHA DESERTO & CONCRETO — 01 (MATRIZ CACTOS)", "caption": "Diálogo entre paisagismo árido, arquitetura minimalista e curadoria de arte.", "series": "ATO 05 // CAMPANHA ARQUITETURA & CASES COLECIONÁVEIS", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_003", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/08-10-2026%20CAMPANHA/rochosa%2002.jpg", "path": "assets/bureau/08-10-2026 CAMPANHA/rochosa 02.jpg", "title": "CASA ROCHOSA — 02 (MATRIZ ARQUITETÔNICA)", "caption": "Arquitetura esculpida na rocha bruta: permanência, peso e silêncio visual.", "series": "ATO 05 // CAMPANHA ARQUITETURA & CASES COLECIONÁVEIS", "w": 1086, "h": 1448, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_004", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/08-10-2026%20CAMPANHA/fachada%2003.jpg", "path": "assets/bureau/08-10-2026 CAMPANHA/fachada 03.jpg", "title": "FACHADA ESPELHADA — 03 (MATRIZ MONOLÍTICA)", "caption": "Volume monolítico espelhado refletindo a topografia natural ao redor.", "series": "ATO 05 // CAMPANHA ARQUITETURA & CASES COLECIONÁVEIS", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_005", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-10-CARR%20FORMATOS/01.jpg", "path": "assets/bureau/2026-10-10-CARR FORMATOS/01.jpg", "title": "GUIA DE FORMATOS & ESCALA — LÂMINA 01/05 (ABERTURA)", "caption": "Educação visual do colecionador: como a proporção da obra transforma a arquitetura.", "series": "ATO 05 // SISTEMA DE ESCALA & FORMATOS DE ACERVO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_006", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-10-CARR%20FORMATOS/02.png", "path": "assets/bureau/2026-10-10-CARR FORMATOS/02.png", "title": "SISTEMA DE PROPORÇÕES — LÂMINA 02/05", "caption": "Estudo técnico de ocupação de parede, eixo visual e respiro ao redor da tela.", "series": "ATO 05 // SISTEMA DE ESCALA & FORMATOS DE ACERVO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_007", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-10-CARR%20FORMATOS/03.png", "path": "assets/bureau/2026-10-10-CARR FORMATOS/03.png", "title": "SISTEMA DE PROPORÇÕES — LÂMINA 03/05", "caption": "Comparativo de formatos verticais, quadrados e panorâmicos em interiores.", "series": "ATO 05 // SISTEMA DE ESCALA & FORMATOS DE ACERVO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_008", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-10-CARR%20FORMATOS/04.png", "path": "assets/bureau/2026-10-10-CARR FORMATOS/04.png", "title": "SISTEMA DE PROPORÇÕES — LÂMINA 04/05", "caption": "Curadoria de molduras, chassi e presença física do canvas.", "series": "ATO 05 // SISTEMA DE ESCALA & FORMATOS DE ACERVO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_009", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-10-CARR%20FORMATOS/05.png", "path": "assets/bureau/2026-10-10-CARR FORMATOS/05.png", "title": "SISTEMA DE PROPORÇÕES — LÂMINA 05/05 (FECHAMENTO)", "caption": "Síntese comercial e convite à consultoria personalizada de acervo.", "series": "ATO 05 // SISTEMA DE ESCALA & FORMATOS DE ACERVO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_010", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-02-CARR%20THAIS/01.png", "path": "assets/bureau/2026-10-02-CARR THAIS/01.png", "title": "ENSAIO CURATORIAL THAIS — LÂMINA 01/04", "caption": "Fotografia de atmosfera e inserção de obra autoral em projeto residencial contemporâneo.", "series": "ATO 05 // SÉRIE CURATORIAL THAIS — GALERIA ESPECTRO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_011", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-02-CARR%20THAIS/02.png", "path": "assets/bureau/2026-10-02-CARR THAIS/02.png", "title": "ENSAIO CURATORIAL THAIS — LÂMINA 02/04", "caption": "Obra desembalada sobre couro mostarda: a materialidade da tela antes de subir à parede.", "series": "ATO 05 // SÉRIE CURATORIAL THAIS — GALERIA ESPECTRO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_012", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-02-CARR%20THAIS/03.png", "path": "assets/bureau/2026-10-02-CARR THAIS/03.png", "title": "ENSAIO CURATORIAL THAIS — LÂMINA 03/04", "caption": "Macro-detalhe de moldura em madeira natural, trama do linho e transição cromática.", "series": "ATO 05 // SÉRIE CURATORIAL THAIS — GALERIA ESPECTRO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_013", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-02-CARR%20THAIS/04.png", "path": "assets/bureau/2026-10-02-CARR THAIS/04.png", "title": "ENSAIO CURATORIAL THAIS — LÂMINA 04/04", "caption": "Composição frontal em luz rasante reafirmando a obra como centro gravitacional.", "series": "ATO 05 // SÉRIE CURATORIAL THAIS — GALERIA ESPECTRO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_014", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2001%20-1080x1440.png", "path": "assets/bureau/2026-10-15-CARR hilma de domingo/POST 01 -1080x1440.png", "title": "POST 01B — THE TEN LARGEST NO. 3 (YOUTH, 1907) · CORTE EDITORIAL 3:4", "caption": "Imersão nas espirais orgânicas e diagramas solares de Hilma af Klint.", "series": "ATO 05 // ENSAIO DE DOMINGO — HILMA AF KLINT (THE TEN LARGEST)", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_015", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2002%20-1080x1440%20%281%29.png", "path": "assets/bureau/2026-10-15-CARR hilma de domingo/POST 02 -1080x1440 (1).png", "title": "POST 02B — THE TEN LARGEST NO. 5 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4", "caption": "Detalhe aproximado da flor central e dos símbolos cromáticos da maturidade.", "series": "ATO 05 // ENSAIO DE DOMINGO — HILMA AF KLINT (THE TEN LARGEST)", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_016", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2003%20-1080x1440%20%282%29.png", "path": "assets/bureau/2026-10-15-CARR hilma de domingo/POST 03 -1080x1440 (2).png", "title": "POST 03B — THE TEN LARGEST NO. 6 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4", "caption": "Foco na fatura pictórica em têmpera e nas inscrições cursivas.", "series": "ATO 05 // ENSAIO DE DOMINGO — HILMA AF KLINT (THE TEN LARGEST)", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_017", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2004%20-1080x1440%20%282%29.png", "path": "assets/bureau/2026-10-15-CARR hilma de domingo/POST 04 -1080x1440 (2).png", "title": "POST 04B — THE TEN LARGEST NO. 7 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4", "caption": "Detalhe de textura e geometria sagrada da sétima tela da série de 1907.", "series": "ATO 05 // ENSAIO DE DOMINGO — HILMA AF KLINT (THE TEN LARGEST)", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_018", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2005%20-1080x1440%20%282%29.png", "path": "assets/bureau/2026-10-15-CARR hilma de domingo/POST 05 -1080x1440 (2).png", "title": "POST 05B — THE TEN LARGEST NO. 8 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4", "caption": "Corte aproximado das esferas e espirais que encerram o ensaio dominical.", "series": "ATO 05 // ENSAIO DE DOMINGO — HILMA AF KLINT (THE TEN LARGEST)", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_019", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-16-Stories%20hilma/WhatsApp%20Image%202026-10-15%20at%2018.39.04.jpeg", "path": "assets/bureau/2026-10-16-Stories hilma/WhatsApp Image 2026-10-15 at 18.39.04.jpeg", "title": "STORIES HILMA AF KLINT — DIÁLOGOS GALERIA ESPECTRO (9:16)", "caption": "Chamada vertical 9:16 em textura de pergaminho conectando os Stories ao ensaio curatorial.", "series": "ATO 05 // STORIES EDITORIAL — DIÁLOGOS GALERIA ESPECTRO", "w": 900, "h": 1600, "orient": "vertical", "aspect": "9:16 VERTICAL"}];
+    const ALL_WORKS = [{"id": "revista_hyb_001", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/01_HYB_ED01_PAG_01_CAPA.png", "path": "assets/revista_hyb/01_HYB_ED01_PAG_01_CAPA.png", "title": "PÁGINA 01 / 24 — CAPA OFICIAL (LATE NIGHT TALES)", "caption": "Capa inaugural da Revista HYB Ed. 001: arte, imagem, processo e noites.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_002", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/02_HYB_ED01_PAG_02_CONTRA_CAPA.png", "path": "assets/revista_hyb/02_HYB_ED01_PAG_02_CONTRA_CAPA.png", "title": "PÁGINA 02 / 24 — CONTRA-CAPA & EXPEDIENTE", "caption": "Segunda capa, ficha catalográfica e abertura do volume.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 1080, "h": 1920, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_003", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/03_HYB_ED01_PAG_03_NOTA_DO_EDITOR.png", "path": "assets/revista_hyb/03_HYB_ED01_PAG_03_NOTA_DO_EDITOR.png", "title": "PÁGINA 03 / 24 — NOTA DO EDITOR", "caption": "Manifesto de abertura sobre permanência editorial e o ateliê híbrido.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_004", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/04_HYB_ED01_PAG_04_A_FLOR_DESOSSADA.png", "path": "assets/revista_hyb/04_HYB_ED01_PAG_04_A_FLOR_DESOSSADA.png", "title": "PÁGINA 04 / 24 — A FLOR DESOSSADA (ABERTURA)", "caption": "Introdução ao ensaio de radiografia botânica e alta costura vegetal.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_005", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/05_HYB_ED01_PAG_05_CACTO.png", "path": "assets/revista_hyb/05_HYB_ED01_PAG_05_CACTO.png", "title": "PÁGINA 05 / 24 — RAIO-X BOTÂNICO: CACTO ESTRUTURAL", "caption": "Dissecação luminosa de espinhos e arquitetura interna sob fundo abissal.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_006", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/06_HYB_ED01_PAG_06_PROTEA.png", "path": "assets/revista_hyb/06_HYB_ED01_PAG_06_PROTEA.png", "title": "PÁGINA 06 / 24 — RAIO-X BOTÂNICO: PROTEA IMPERIAL", "caption": "Morfologia translúcida e densidade têxtil da inflorescência.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_007", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/07_HYB_ED01_PAG_07_BANANAS.png", "path": "assets/revista_hyb/07_HYB_ED01_PAG_07_BANANAS.png", "title": "PÁGINA 07 / 24 — RAIO-X BOTÂNICO: BANANEIRA TROPICAL", "caption": "Fricção entre matéria orgânica brasileira e precisão clínica de laboratório.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_008", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/08_HYB_ED01_PAG_08_REGINAE.png", "path": "assets/revista_hyb/08_HYB_ED01_PAG_08_REGINAE.png", "title": "PÁGINA 08 / 24 — RAIO-X BOTÂNICO: STRELITZIA REGINAE", "caption": "Geometria aguda e nervuras espectrais em câmara escura.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_009", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/09_HYB_ED01_PAG_09_PAPOULA.png", "path": "assets/revista_hyb/09_HYB_ED01_PAG_09_PAPOULA.png", "title": "PÁGINA 09 / 24 — RAIO-X BOTÂNICO: PAPOULA NOTURNA", "caption": "Fechamento do caderno botânico: membranas florais em suspensão.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_010", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/10_HYB_ED01_PAG_10.png", "path": "assets/revista_hyb/10_HYB_ED01_PAG_10.png", "title": "PÁGINA 10 / 24 — CADERNO SHOES: ABERTURA", "caption": "Do fetiche à matéria artesanal: início do dossiê de calçados-escultura.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_011", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/11_HYB_ED01_PAG_11.png", "path": "assets/revista_hyb/11_HYB_ED01_PAG_11.png", "title": "PÁGINA 11 / 24 — CADERNO SHOES: LINHA DE FORÇA", "caption": "Estudo de curvatura, couro moldado e tensão sobre o solo.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_012", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/12_HYB_ED01_PAG_12.png", "path": "assets/revista_hyb/12_HYB_ED01_PAG_12.png", "title": "PÁGINA 12 / 24 — CADERNO SHOES: PERFIL ESTRUTURAL", "caption": "Engenharia de salto e equilíbrio tratada como escultura contemporânea.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_013", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/13_HYB_ED01_PAG_13.png", "path": "assets/revista_hyb/13_HYB_ED01_PAG_13.png", "title": "PÁGINA 13 / 24 — CADERNO SHOES: MATÉRIA & BRILHO", "caption": "Contraste especular e acabamento artesanal em estúdio.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_014", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/14_HYB_ED01_PAG_14.png", "path": "assets/revista_hyb/14_HYB_ED01_PAG_14.png", "title": "PÁGINA 14 / 24 — CADERNO SHOES: TENSÃO MECÂNICA", "caption": "Diálogo entre ergonomia extrema e desenho autoral.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_015", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/15_HYB_ED01_PAG_15.png", "path": "assets/revista_hyb/15_HYB_ED01_PAG_15.png", "title": "PÁGINA 15 / 24 — CADERNO SHOES: ENSAIO COMPLETO", "caption": "Diagramação vertical integrando fotografia de produto e tipografia técnica.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_016", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/16_HYB_ED01_PAG_16.png", "path": "assets/revista_hyb/16_HYB_ED01_PAG_16.png", "title": "PÁGINA 16 / 24 — CADERNO SHOES: FECHAMENTO", "caption": "Síntese visual do arquivo de calçados da Edição 001.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_017", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/17_HYB_ED01_PAG_17.png", "path": "assets/revista_hyb/17_HYB_ED01_PAG_17.png", "title": "PÁGINA 17 / 24 — CRÔNICA DE ATELIÊ & NOITE", "caption": "Transição narrativa para o caderno literário e documental da revista.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 1080, "h": 1920, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_018", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/18_HYB_ED01_PAG_18.png", "path": "assets/revista_hyb/18_HYB_ED01_PAG_18.png", "title": "PÁGINA 18 / 24 — ENSAIO MACABÉA & IMAGEM", "caption": "Diálogo entre literatura, pintura e presença dramática.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 1080, "h": 1920, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_019", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/19_HYB_ED01_PAG_19.png", "path": "assets/revista_hyb/19_HYB_ED01_PAG_19.png", "title": "PÁGINA 19 / 24 — DÍPTICO DOCUMENTAL I: A MÁSCARA QUE CAIU NA FARIA LIMA", "caption": "Crônica 32 — Parte A: o dado falso e a engenharia de sobrevivência.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 1080, "h": 1920, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_020", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/20_HYB_ED01_PAG_20.png", "path": "assets/revista_hyb/20_HYB_ED01_PAG_20.png", "title": "PÁGINA 20 / 24 — DÍPTICO DOCUMENTAL II: A ROSA BRANCA DE VERÔNICA", "caption": "Crônica 32 — Parte B: o retorno da galeria e a verdade curatorial.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 1080, "h": 1920, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_021", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/21_HYB_ED01_PAG_21.png", "path": "assets/revista_hyb/21_HYB_ED01_PAG_21.png", "title": "PÁGINA 21 / 24 — BOYS & A RUA: LAMBE-LAMBE I", "caption": "Abertura do caderno urbano: cartazismo, papel rasgado e muro.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_022", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/22_HYB_ED01_PAG_22.png", "path": "assets/revista_hyb/22_HYB_ED01_PAG_22.png", "title": "PÁGINA 22 / 24 — BOYS & A RUA: LAMBE-LAMBE II", "caption": "Pop Art contemporânea, tipografia de choque e afeto urbano.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_023", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/23_HYB_ED01_PAG_23.png", "path": "assets/revista_hyb/23_HYB_ED01_PAG_23.png", "title": "PÁGINA 23 / 24 — BOYS & A RUA: LAMBE-LAMBE III", "caption": "Colagem ácida de rua: o pôster como pele efêmera da cidade.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "revista_hyb_024", "cat": "revista_hyb", "actNum": "ATO 01", "actTitle": "Revista HYB — Late Night Tales", "url": "assets/revista_hyb/24_HYB_ED01_PAG_24.png", "path": "assets/revista_hyb/24_HYB_ED01_PAG_24.png", "title": "PÁGINA 24 / 24 — BOYS & A RUA: LAMBE-LAMBE IV (FECHAMENTO)", "caption": "Quarta capa e encerramento da Edição 001 — Late Night Tales.", "series": "ATO 01 // REVISTA HYB — LATE NIGHT TALES (24 PÁGINAS)", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "shoes_001", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/001_SHOES_2.0_005.jpg", "path": "assets/shoes/001_SHOES_2.0_005.jpg", "title": "SHOES 2.0 — ARQUITETURA DE SALTO #05", "caption": "Pintura autoral e escultura de calçado tratada como objeto de equilíbrio.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1024, "h": 1024, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "shoes_002", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/009_mary_jane_fitted_anatomy_1791685044423.jpg", "path": "assets/shoes/009_mary_jane_fitted_anatomy_1791685044423.jpg", "title": "MARY JANE — ANATOMIA AJUSTADA", "caption": "Releitura estrutural do clássico Mary Jane sob ótica escultural.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1024, "h": 1024, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "shoes_003", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/010_ChatGPT_Image_10_de_out._de_2026_18_32_56.png", "path": "assets/shoes/010_ChatGPT_Image_10_de_out._de_2026_18_32_56.png", "title": "LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL I", "caption": "Prototipagem visual de volume, sola e torção de materiais.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1182, "h": 1330, "orient": "square", "aspect": "FORMATO NATIVO"}, {"id": "shoes_004", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/011_ChatGPT_Image_10_de_out._de_2026_20_03_28.png", "path": "assets/shoes/011_ChatGPT_Image_10_de_out._de_2026_20_03_28.png", "title": "LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL II", "caption": "Iluminação rasante destacando costuras e arestas de construção.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1180, "h": 1333, "orient": "square", "aspect": "FORMATO NATIVO"}, {"id": "shoes_005", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/012_ChatGPT_Image_10_de_out._de_2026_22_51_39.png", "path": "assets/shoes/012_ChatGPT_Image_10_de_out._de_2026_22_51_39.png", "title": "LABORATÓRIO DE FORMA — ESTUDO ESCULTURAL III", "caption": "Investigação de silhueta monolítica e peso visual.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1448, "h": 1086, "orient": "horizontal", "aspect": "4:3 HORIZONTAL"}, {"id": "shoes_006", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/013_SHOES_2.0_001.jpg", "path": "assets/shoes/013_SHOES_2.0_001.jpg", "title": "SÉRIE SHOES 2.0 — PRANCHA #01", "caption": "Registro de catálogo de alta precisão para arquivo de design.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1024, "h": 1024, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "shoes_007", "cat": "shoes", "actNum": "ATO 02", "actTitle": "Caderno Shoes — Escultura &amp; Gravidade", "url": "assets/shoes/014_SHOES_2.0_009.jpg", "path": "assets/shoes/014_SHOES_2.0_009.jpg", "title": "SÉRIE SHOES 2.0 — PRANCHA #09", "caption": "Variação cromática e acabamento acetinado de ateliê.", "series": "ATO 02 // CADERNO SHOES — ESCULTURA & GRAVIDADE", "w": 1024, "h": 1024, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "boys_lambe_001", "cat": "boys_lambe", "actNum": "ATO 03", "actTitle": "Série Boys &amp; A Rua — Lambe-Lambe", "url": "assets/boys_lambe/HYB_ED01_PAG_21.png", "path": "assets/boys_lambe/HYB_ED01_PAG_21.png", "title": "BOYS & A RUA — LAMBE-LAMBE I (PÁG. 21)", "caption": "Cartazismo urbano, sobreposição de papel rasgado e presença física no muro.", "series": "ATO 03 // SÉRIE BOYS & A RUA — LAMBE-LAMBE", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "acervo_materico_001", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/001_ChatGPT_Image_1_de_out._de_2026_01_57_35.png", "path": "assets/acervo_materico/001_ChatGPT_Image_1_de_out._de_2026_01_57_35.png", "title": "CORPO & IMPASTO — TENSÃO NOTURNA", "caption": "Óleo e carga matérica densa explorando a anatomia sob luz dramática.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1122, "h": 1402, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "acervo_materico_002", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/002_ESTUDO_PERFIL_TINTA_VERMELHA.png", "path": "assets/acervo_materico/002_ESTUDO_PERFIL_TINTA_VERMELHA.png", "title": "ESTUDO DE PERFIL — TINTA VERMELHA", "caption": "Carmim de ateliê e gesto incisivo sobre superfície escura.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 566, "h": 560, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "acervo_materico_003", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/004_ChatGPT_Image_28_de_set._de_2026_20_25_52.png", "path": "assets/acervo_materico/004_ChatGPT_Image_28_de_set._de_2026_20_25_52.png", "title": "SÉRIE A DANÇA — MOVIMENTO EM ESPÁTULA I", "caption": "Coreografia de massa pictórica, atrito e velocidade do gesto.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 941, "h": 1672, "orient": "vertical", "aspect": "9:16 VERTICAL"}, {"id": "acervo_materico_004", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/005_ChatGPT_Image_28_de_set._de_2026_21_07_36.png", "path": "assets/acervo_materico/005_ChatGPT_Image_28_de_set._de_2026_21_07_36.png", "title": "SÉRIE A DANÇA — MOVIMENTO EM ESPÁTULA II", "caption": "Corpos em fusão cromática entre ocre, carmim e sombra profunda.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1672, "h": 941, "orient": "horizontal", "aspect": "16:9 PANORÂMICO"}, {"id": "acervo_materico_005", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/007_L1010570.jpg", "path": "assets/acervo_materico/007_L1010570.jpg", "title": "REGISTRO DE ATELIÊ — L1010570 (MATÉRIA VIVA)", "caption": "Fotografia direta da superfície da tela: relevo, sulcos da espátula e brilho do óleo.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 4320, "h": 2432, "orient": "horizontal", "aspect": "16:9 PANORÂMICO"}, {"id": "acervo_materico_006", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/008_L1010571.jpg", "path": "assets/acervo_materico/008_L1010571.jpg", "title": "REGISTRO DE ATELIÊ — L1010571 (TOPOGRAFIA DO ÓLEO)", "caption": "Macro-textura comprovando a fatura manual e o relevo tridimensional da pintura.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 4320, "h": 2432, "orient": "horizontal", "aspect": "16:9 PANORÂMICO"}, {"id": "acervo_materico_007", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/009_L1010576.jpg", "path": "assets/acervo_materico/009_L1010576.jpg", "title": "REGISTRO DE ATELIÊ — L1010576 (CORTE & CAMADA)", "caption": "Registro documental de processo no ateliê físico de Henrique Taveira.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 4320, "h": 2432, "orient": "horizontal", "aspect": "16:9 PANORÂMICO"}, {"id": "acervo_materico_008", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/010_ChatGPT_Image_28_de_set._de_2026_23_42_26.png", "path": "assets/acervo_materico/010_ChatGPT_Image_28_de_set._de_2026_23_42_26.png", "title": "SÉRIE A PISTA — ARQUITETURA DA NOITE I", "caption": "A energia cinética da pista traduzida em planos de luz e massa pictórica.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1448, "h": 1086, "orient": "horizontal", "aspect": "4:3 HORIZONTAL"}, {"id": "acervo_materico_009", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/011_ChatGPT_Image_28_de_set._de_2026_23_46_32.png", "path": "assets/acervo_materico/011_ChatGPT_Image_28_de_set._de_2026_23_46_32.png", "title": "SÉRIE A PISTA — ARQUITETURA DA NOITE II", "caption": "Estudo horizontal de atmosfera, fumaça luminosa e presença corporal.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1448, "h": 1086, "orient": "horizontal", "aspect": "4:3 HORIZONTAL"}, {"id": "acervo_materico_010", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/012_ChatGPT_Image_28_de_set._de_2026_23_50_21.png", "path": "assets/acervo_materico/012_ChatGPT_Image_28_de_set._de_2026_23_50_21.png", "title": "SÉRIE A PISTA — FRAGMENTO CENTRAL (1:1)", "caption": "Composição quadrada de alta concentração cromática e tensão espacial.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1254, "h": 1254, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "acervo_materico_011", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/013_ChatGPT_Image_29_de_set._de_2026_00_35_41.png", "path": "assets/acervo_materico/013_ChatGPT_Image_29_de_set._de_2026_00_35_41.png", "title": "SÉRIE A PISTA — VERTICALIDADE NOTURNA", "caption": "Confronto direto com a tela em proporção clássica de galeria.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1122, "h": 1402, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "acervo_materico_012", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/014_DALLIDO_1988_A_PISTA_BEHANCE.jpg", "path": "assets/acervo_materico/014_DALLIDO_1988_A_PISTA_BEHANCE.jpg", "title": "DOSSIÊ COMPLETO BEHANCE — SÉRIE A PISTA", "caption": "Apresentação integral da série A Pista com vistas de ambientação e close-ups de textura.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1920, "h": 10864, "orient": "strip", "aspect": "PRANCHA CONTÍNUA"}, {"id": "acervo_materico_013", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/015_L1010595.jpg", "path": "assets/acervo_materico/015_L1010595.jpg", "title": "REGISTRO DE ATELIÊ — L1010595 (OBRA EM PROCESSO)", "caption": "Documentação fotográfica crua do embate físico com o suporte.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 2048, "h": 1536, "orient": "horizontal", "aspect": "4:3 HORIZONTAL"}, {"id": "acervo_materico_014", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/016_espectro-ig-1080x1440_5.png", "path": "assets/acervo_materico/016_espectro-ig-1080x1440_5.png", "title": "CURADORIA GALERIA ESPECTRO — A PISTA (4:5)", "caption": "Peça de posicionamento editorial integrando acervo autoral e mercado de arte.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "acervo_materico_015", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/017_mockup-canvas-preto.jpg", "path": "assets/acervo_materico/017_mockup-canvas-preto.jpg", "title": "AMBIENTAÇÃO DE ACERVO — CANVAS EM MOLDURA PRETA", "caption": "Estudo de escala e presença arquitetônica da obra em parede monumental.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 896, "h": 1200, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "acervo_materico_016", "cat": "acervo_materico", "actNum": "ATO 04", "actTitle": "Acervo Matérico &amp; Séries Autorais", "url": "assets/acervo_materico/021_ChatGPT_Image_21_de_set._de_2026_08_03_09.png", "path": "assets/acervo_materico/021_ChatGPT_Image_21_de_set._de_2026_08_03_09.png", "title": "ESTUDO AUTORAL — COMPOSIÇÃO MATÉRICA", "caption": "Síntese entre gesto expressionista e controle estrutural de cor.", "series": "ATO 04 // ACERVO MATÉRICO & SÉRIES AUTORAIS", "w": 1312, "h": 1199, "orient": "square", "aspect": "1:1 QUADRADO"}, {"id": "bureau_001", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/001_CAPA_CADERNO_DE_BRANDING_BUREAU_MONUMENTAL.jpg", "path": "assets/bureau/001_CAPA_CADERNO_DE_BRANDING_BUREAU_MONUMENTAL.jpg", "title": "CADERNO DE BRANDING — HYB STUDIO (CAPA MONUMENTAL)", "caption": "Encadernação em linho carvão profundo unindo tipografia suíça, pintura matérica a óleo e arquitetura brutalista em concreto.", "series": "PEÇA MATRIZ // MONOGRAFIA DE BRANDING", "w": 896, "h": 1200, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_002", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/08-10-2026%20CAMPANHA/cactos%2001.jpg", "path": "assets/bureau/08-10-2026 CAMPANHA/cactos 01.jpg", "title": "CAMPANHA DESERTO & CONCRETO — 01 (MATRIZ CACTOS)", "caption": "Diálogo entre paisagismo árido, arquitetura minimalista e curadoria de arte.", "series": "ATO 05 // CAMPANHA ARQUITETURA & CASES COLECIONÁVEIS", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_003", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/08-10-2026%20CAMPANHA/rochosa%2002.jpg", "path": "assets/bureau/08-10-2026 CAMPANHA/rochosa 02.jpg", "title": "CASA ROCHOSA — 02 (MATRIZ ARQUITETÔNICA)", "caption": "Arquitetura esculpida na rocha bruta: permanência, peso e silêncio visual.", "series": "ATO 05 // CAMPANHA ARQUITETURA & CASES COLECIONÁVEIS", "w": 1086, "h": 1448, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_004", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/08-10-2026%20CAMPANHA/fachada%2003.jpg", "path": "assets/bureau/08-10-2026 CAMPANHA/fachada 03.jpg", "title": "FACHADA ESPELHADA — 03 (MATRIZ MONOLÍTICA)", "caption": "Volume monolítico espelhado refletindo a topografia natural ao redor.", "series": "ATO 05 // CAMPANHA ARQUITETURA & CASES COLECIONÁVEIS", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_005", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-10-CARR%20FORMATOS/01.jpg", "path": "assets/bureau/2026-10-10-CARR FORMATOS/01.jpg", "title": "GUIA DE FORMATOS & ESCALA — LÂMINA 01/05 (ABERTURA)", "caption": "Educação visual do colecionador: como a proporção da obra transforma a arquitetura.", "series": "ATO 05 // SISTEMA DE ESCALA & FORMATOS DE ACERVO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_006", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-10-CARR%20FORMATOS/02.png", "path": "assets/bureau/2026-10-10-CARR FORMATOS/02.png", "title": "SISTEMA DE PROPORÇÕES — LÂMINA 02/05", "caption": "Estudo técnico de ocupação de parede, eixo visual e respiro ao redor da tela.", "series": "ATO 05 // SISTEMA DE ESCALA & FORMATOS DE ACERVO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_007", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-10-CARR%20FORMATOS/03.png", "path": "assets/bureau/2026-10-10-CARR FORMATOS/03.png", "title": "SISTEMA DE PROPORÇÕES — LÂMINA 03/05", "caption": "Comparativo de formatos verticais, quadrados e panorâmicos em interiores.", "series": "ATO 05 // SISTEMA DE ESCALA & FORMATOS DE ACERVO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_008", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-10-CARR%20FORMATOS/04.png", "path": "assets/bureau/2026-10-10-CARR FORMATOS/04.png", "title": "SISTEMA DE PROPORÇÕES — LÂMINA 04/05", "caption": "Curadoria de molduras, chassi e presença física do canvas.", "series": "ATO 05 // SISTEMA DE ESCALA & FORMATOS DE ACERVO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_009", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-10-CARR%20FORMATOS/05.png", "path": "assets/bureau/2026-10-10-CARR FORMATOS/05.png", "title": "SISTEMA DE PROPORÇÕES — LÂMINA 05/05 (FECHAMENTO)", "caption": "Síntese comercial e convite à consultoria personalizada de acervo.", "series": "ATO 05 // SISTEMA DE ESCALA & FORMATOS DE ACERVO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_010", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-02-CARR%20THAIS/01.png", "path": "assets/bureau/2026-10-02-CARR THAIS/01.png", "title": "ENSAIO CURATORIAL THAIS — LÂMINA 01/04", "caption": "Fotografia de atmosfera e inserção de obra autoral em projeto residencial contemporâneo.", "series": "ATO 05 // SÉRIE CURATORIAL THAIS — GALERIA ESPECTRO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_011", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-02-CARR%20THAIS/02.png", "path": "assets/bureau/2026-10-02-CARR THAIS/02.png", "title": "ENSAIO CURATORIAL THAIS — LÂMINA 02/04", "caption": "Obra desembalada sobre couro mostarda: a materialidade da tela antes de subir à parede.", "series": "ATO 05 // SÉRIE CURATORIAL THAIS — GALERIA ESPECTRO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_012", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-02-CARR%20THAIS/03.png", "path": "assets/bureau/2026-10-02-CARR THAIS/03.png", "title": "ENSAIO CURATORIAL THAIS — LÂMINA 03/04", "caption": "Macro-detalhe de moldura em madeira natural, trama do linho e transição cromática.", "series": "ATO 05 // SÉRIE CURATORIAL THAIS — GALERIA ESPECTRO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_013", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-02-CARR%20THAIS/04.png", "path": "assets/bureau/2026-10-02-CARR THAIS/04.png", "title": "ENSAIO CURATORIAL THAIS — LÂMINA 04/04", "caption": "Composição frontal em luz rasante reafirmando a obra como centro gravitacional.", "series": "ATO 05 // SÉRIE CURATORIAL THAIS — GALERIA ESPECTRO", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_014", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2001%20-1080x1440.png", "path": "assets/bureau/2026-10-15-CARR hilma de domingo/POST 01 -1080x1440.png", "title": "POST 01B — THE TEN LARGEST NO. 3 (YOUTH, 1907) · CORTE EDITORIAL 3:4", "caption": "Imersão nas espirais orgânicas e diagramas solares de Hilma af Klint.", "series": "ATO 05 // ENSAIO DE DOMINGO — HILMA AF KLINT (THE TEN LARGEST)", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_015", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2002%20-1080x1440%20%281%29.png", "path": "assets/bureau/2026-10-15-CARR hilma de domingo/POST 02 -1080x1440 (1).png", "title": "POST 02B — THE TEN LARGEST NO. 5 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4", "caption": "Detalhe aproximado da flor central e dos símbolos cromáticos da maturidade.", "series": "ATO 05 // ENSAIO DE DOMINGO — HILMA AF KLINT (THE TEN LARGEST)", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_016", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2003%20-1080x1440%20%282%29.png", "path": "assets/bureau/2026-10-15-CARR hilma de domingo/POST 03 -1080x1440 (2).png", "title": "POST 03B — THE TEN LARGEST NO. 6 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4", "caption": "Foco na fatura pictórica em têmpera e nas inscrições cursivas.", "series": "ATO 05 // ENSAIO DE DOMINGO — HILMA AF KLINT (THE TEN LARGEST)", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_017", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2004%20-1080x1440%20%282%29.png", "path": "assets/bureau/2026-10-15-CARR hilma de domingo/POST 04 -1080x1440 (2).png", "title": "POST 04B — THE TEN LARGEST NO. 7 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4", "caption": "Detalhe de textura e geometria sagrada da sétima tela da série de 1907.", "series": "ATO 05 // ENSAIO DE DOMINGO — HILMA AF KLINT (THE TEN LARGEST)", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_018", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-15-CARR%20hilma%20de%20domingo/POST%2005%20-1080x1440%20%282%29.png", "path": "assets/bureau/2026-10-15-CARR hilma de domingo/POST 05 -1080x1440 (2).png", "title": "POST 05B — THE TEN LARGEST NO. 8 (ADULTHOOD, 1907) · CORTE EDITORIAL 3:4", "caption": "Corte aproximado das esferas e espirais que encerram o ensaio dominical.", "series": "ATO 05 // ENSAIO DE DOMINGO — HILMA AF KLINT (THE TEN LARGEST)", "w": 1080, "h": 1440, "orient": "vertical", "aspect": "3:4 RETRATO"}, {"id": "bureau_019", "cat": "bureau", "actNum": "ATO 05", "actTitle": "HYB Studio &amp; Cases Colecionáveis", "url": "assets/bureau/2026-10-16-Stories%20hilma/WhatsApp%20Image%202026-10-15%20at%2018.39.04.jpeg", "path": "assets/bureau/2026-10-16-Stories hilma/WhatsApp Image 2026-10-15 at 18.39.04.jpeg", "title": "STORIES HILMA AF KLINT — DIÁLOGOS GALERIA ESPECTRO (9:16)", "caption": "Chamada vertical 9:16 em textura de pergaminho conectando os Stories ao ensaio curatorial.", "series": "ATO 05 // STORIES EDITORIAL — DIÁLOGOS GALERIA ESPECTRO", "w": 900, "h": 1600, "orient": "vertical", "aspect": "9:16 VERTICAL"}];
     let currentFilter = 'all';
     let currentFilteredWorks = [...ALL_WORKS];
     let currentLightboxIndex = 0;
